@@ -1,0 +1,29 @@
+# MoonHunt aria2 fork - native Linux build + unit tests.
+#
+#   docker build -f Dockerfile.test -t aria2-moonhunt-test .
+#
+# Runs the full cppunit suite (`make check`).
+
+FROM ubuntu:22.04
+
+RUN apt-get update && \
+    DEBIAN_FRONTEND="noninteractive" \
+    apt-get install -y --no-install-recommends \
+        make g++ autoconf automake autotools-dev autopoint libtool \
+        pkg-config ca-certificates gettext \
+        libssl-dev libc-ares-dev zlib1g-dev libsqlite3-dev \
+        libssh2-1-dev libcppunit-dev
+
+COPY . /aria2
+WORKDIR /aria2
+
+# A Windows checkout may carry CRLF, which breaks autotools.
+RUN find . -type f \( -name '*.am' -o -name '*.ac' -o -name '*.m4' \
+        -o -name '*.sh' -o -name '*.in' -o -name '*.mk' -o -name '*.txt' -o -name 'configure' \
+        -o -name 'mingw-config' -o -name 'mingw-release' -o -name 'makerelease' \
+        -o -name 'script-helper' -o -name 'android-config' \
+        -o -name 'android-release' -o -name 'build_test.sh' \) \
+        -exec sed -i 's/\r$//' {} + && \
+    autoreconf -i && \
+    ./configure --with-openssl --without-gnutls && \
+    (make -j$(nproc) check || (cat test/test-suite.log; exit 1))

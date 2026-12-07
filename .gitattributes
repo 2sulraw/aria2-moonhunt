@@ -1,0 +1,19 @@
+* text=auto
+
+Dockerfile* text eol=lf
+.dockerignore text eol=lf
+*.md text eol=lf
+
+*.am text eol=lf
+*.ac text eol=lf
+*.m4 text eol=lf
+*.sh text eol=lf
+*.in text eol=lf
+*.mk text eol=lf
+configure text eol=lf
+configure.ac text eol=lf
+Makefile.am text eol=lf
+mingw-config text eol=lf
+mingw-release text eol=lf
+makerelease text eol=lf
+script-helper text eol=lf

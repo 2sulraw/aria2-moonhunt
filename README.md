@@ -1,6 +1,6 @@
 # aria2-moonhunt
 
-**v1.0.0** — an independent project based on [aria2](https://aria2.github.io/) 1.37.0 for sustained high-concurrency downloads, used by the MoonHunt download manager. It keeps aria2's CLI and JSON-RPC interface and changes only what gets in the way of 64-connection transfers.
+**v1.0.0** — an independent project based on [aria2](https://aria2.github.io/) for sustained high-concurrency downloads, used by the MoonHunt download manager. It keeps aria2's CLI and JSON-RPC interface and changes only what gets in the way of 64-connection transfers.
 
 **Versioning:** the project is versioned independently (`v1.0.0`); the engine remains based on aria2 1.37.0 and reports that upstream core version via `--version` and JSON-RPC for compatibility.
 
